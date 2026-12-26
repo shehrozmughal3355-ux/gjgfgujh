@@ -1,1 +1,13 @@
 
+name: ShehrozForexBot
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "*/15 * * * *"
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run bot
+        run: python bot.py & PID=$!; sleep 10; kill $PID || true
